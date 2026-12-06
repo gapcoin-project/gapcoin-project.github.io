@@ -67,18 +67,24 @@ submitted. It also verifies as a valid gap, and it is not on the chain anywhere.
 
 That is a question a candidate count can answer, because the tail is
 exponential. For `k` draws above a threshold `m0` with scale `sigma`, the
-median of the maximum sits where `S(m) = 1 - 0.5^(1/k)`. At `k = 5,463`:
+median of the maximum sits where `S(m) = 1 - 0.5^(1/k)`. The tail fit is
+conditional on `m >= m0`, so `k` is the count above that threshold, **4,788**
+of the 5,463 candidates:
 
 | assumed tail | median best | 5 % | 95 % |
 |---|---:|---:|---:|
-| ideal Hardy–Littlewood sieve, no cover (σ = 0.993) | 32.65 | 31.20 | 35.23 |
-| this run, measured (σ = 1.219) | **34.68** | 32.89 | 37.85 |
+| ideal Hardy–Littlewood sieve, no cover (σ = 0.993) | 32.52 | 31.06 | 35.10 |
+| this run, measured (σ = 1.219) | **34.52** | 32.73 | 37.69 |
 | observed | **34.5103** | | |
 
-The block is **at the median of the run's own tail**, 1.9 merit above what an
-ideal sieve with no cover would predict. So the cover did the work, not luck: to
-expect this block from an HL-shaped tail you would need about **35,600**
-candidates, 6.5× this run, roughly 58 days at its rate.
+The block sits **on the median of the fitted tail**, and 2.0 merit above what
+the no-cover reference predicts; matching that from an HL-shaped tail would need
+about **35,700** candidates, 7.5× this run, roughly 66 days at its rate. Taken
+at face value that is evidence the cover enriches the far tail — but it is a
+**comparison of two models on one sample**, not an attribution: nothing in one
+run's own candidates can separate "the cover made this more likely" from "the
+cover's tail happens to be fitted through this point". The controlled test needs
+equal effort on two covers, which is a different experiment (see below).
 
 ## Against the four-parameter law
 
@@ -121,7 +127,15 @@ runs at different difficulty compare:
 The 720-vs-509 gap is `0.056 ± 0.016` — **3.6 σ**, not a fluctuation. The two
 994-bit cover shapes are statistically indistinguishable from each other, and
 both carry a fatter tail than the 765-bit one. Natural primes do not: `sigma_nat`
-is 0.987–0.993 in every case, so the difference is the cover, not the size.
+is 0.987–0.993 in every case, so the size term is already divided out — what is
+left is the cover.
+
+That division is the reason to trust the comparison at all: the 509 runs are at
+765 bits and the 720/738 runs at 994, so a raw tail scale would confound the
+cover with the size. `sigma_nat` is the size-corrected reference, and
+`σ_eff/σ_nat` is 1.18 for 509 against 1.24 for the 994-bit covers. Two runs of
+different size cannot be compared any other way here, and the residue is what
+the cover contributes.
 
 ## Records
 
@@ -156,16 +170,17 @@ Large covers chase the record; small sizes chase table entries.
 ## Toward merit 41.94
 
 The chain record is 41.9388, set in 2017 and unbroken for nine years. At the
-best run's measured rate and tail, the mean time to see one candidate above it is
-`exp((41.9388 − m0)/sigma) / rate`:
+best run's fitted tail, and the rate of candidates **above `m0`** — 4,788 of
+them in 211.8 h, that is 22.6/h — the mean time to see one candidate above it
+is `exp((41.9388 − m0)/sigma) / rate`:
 
 | σ | mean time |
 |---:|---:|
-| 0.993 (natural, no cover) | 403 years |
-| **1.219 (measured)** | **13.5 years** |
-| 1.30 | 5.3 years |
-| 1.40 | 2.0 years |
-| 1.60 | 4.7 months |
+| 0.993 (natural, no cover) | 460 years |
+| **1.219 (measured)** | **15.4 years** |
+| 1.30 | 6.1 years |
+| 1.40 | 2.2 years |
+| 1.60 | 5.3 months |
 
 **Each +0.1 in `sigma` is worth about ×3 compute** at this operating point. The
 cover already buys roughly 30× over nature, and a further 0.2 would buy another

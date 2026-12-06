@@ -21,7 +21,7 @@ body.post .ui.page.grid table {
      sideways on a phone: display:block makes the table a scroll container
      while the internal table box keeps laying out as a table. */
   display: block;
-  width: fit-content;
+  width: max-content;
   max-width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
