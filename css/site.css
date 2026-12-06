@@ -1,1 +1,46 @@
 a.item.menu-details.active i {color: green!important;}
+
+/* Figures in an article: never wider than the text column, always centred.
+   The theme sets no width on <img>, so a 1300 px plot overflowed the ~920 px
+   column and its right-hand panels were cut off. Applies to every article,
+   including the mirrored ones. */
+body.post .ui.page.grid p > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.6rem auto;
+}
+
+/* Markdown tables in an article. The theme ships no default table style, so a
+   kramdown pipe table rendered as loose unbordered text; these rules give it
+   the same look as the Semantic UI tables used elsewhere on the site. Only
+   plain <table> elements are matched, so the theme's classed tables in the
+   collections keep their own styling. */
+body.post .ui.page.grid table {
+  /* A wide table must scroll inside its own box, not push the whole page
+     sideways on a phone: display:block makes the table a scroll container
+     while the internal table box keeps laying out as a table. */
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.6rem 0;
+}
+body.post .ui.page.grid table th,
+body.post .ui.page.grid table td {
+  padding: 0.42em 0.7em;
+  border-bottom: 1px solid #e3e7eb;
+  text-align: left;
+  vertical-align: top;
+}
+body.post .ui.page.grid table thead th {
+  border-bottom: 2px solid #b9c2ca;
+  font-weight: 600;
+}
+body.post .ui.page.grid table tbody tr:nth-child(even) {
+  background: #f7f9fa;
+}
+body.post .ui.page.grid table tbody td {
+  font-variant-numeric: tabular-nums;
+}
