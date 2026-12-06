@@ -78,8 +78,10 @@
                   .range([ height, 0 ]);
       {% elsif page.yscale == 'scaleLog' %}
         console.log("Setting y scale as Log");
+        // [min, max], not [1, max]: a rate spanning four decades would spend
+        // most of a log axis on values it does not contain.
         var y = d3.scaleLog()
-                  .domain([1, d3.max(ydata)])  // the range of the values to plot
+                  .domain([d3.min(ydata), d3.max(ydata)])  // the range of the values to plot
                   .range([ height, 0 ]);
       {% else %}
         console.log("Setting y scale as Linear");
