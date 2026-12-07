@@ -16,13 +16,18 @@ tags: primegap
 
         <p>Gapcoin-discovered gaps accepted by the Prime Gap List, a table of all first occurrence and maximal prime gaps <a href="https://faculty.lynchburg.edu/~nicely/gaps/gaplist.html">previously maintained</a> by the late Dr. Tom Nicely, now <a href="https://github.com/primegap-list-project/prime-gap-list/commits/server/">curated and maintained</a> by the <a href="https://www.mersenneforum.org/forumdisplay.php?f=131" target="_blank">Mersenne forum’s Prime Gap Search Group</a></p>
 
+        <p>The submission record below runs from 2014 to 2026-12-05 and every entry links to the
+        commit that accepted it. It is not continuous: nothing was submitted between 2022-04-13 and
+        2024-05-22, nor between 2024-11-26 and 2026-05-30, which is what the network's own activity
+        looks like rather than a gap in the record.</p>
+
         <div class="ui raised padded container segment">
           <h3 class="ui small header">Most recent submission:</h3>
 
           {% assign my_array = site.primegaplist | reverse %}
 
           {% for primegapentry in my_array limit:1 %}
-          <p>{{ primegapentry.date }}: <a href="{{ primegapentry.url }}">{{ primegapentry.title }}</a></p>
+          <p>{{ primegapentry.date | date: "%Y-%m-%d" }}: <a href="{{ primegapentry.url }}">{{ primegapentry.title }}</a></p>
           {% endfor %}
 
           <h4 class="ui small header">Historical list of <a href="/primegaplist/" target="_blank">previous submissions</a> to the Prime Gap List</h4>
