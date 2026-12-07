@@ -8,12 +8,27 @@ tags: feature downloads
 
 <h3 class="ui teal header">Gapcoin wallets</h3>
 
-
+- **Gapcoin Core 2606** — the current wallet, a rebase onto Riecoin Core 2606
+  (Bitcoin Core 31.x) with a descriptor wallet, hard-coded nodes and a much
+  faster initial sync. Binaries: [Windows x64](https://gapcoin.club/Downloads/gapcoin-0378045cb82a-win64.zip)
+  ([setup](https://gapcoin.club/Downloads/gapcoin-0378045cb82a-win64-setup.exe)),
+  [Linux x64](https://gapcoin.club/Downloads/gapcoin-0378045cb82a-x86_64-linux-gnu.tar.gz),
+  [Linux arm64](https://gapcoin.club/Downloads/gapcoin-0378045cb82a-aarch64-linux-gnu.tar.gz);
+  source at [PrimesClub/Gapcoin](https://github.com/PrimesClub/Gapcoin).
+  Please read the [upgrade notes](https://gapcoin.club/) first:
+  the data folder moves to `~/.gapcoin2606`, the wallet format changes, and the
+  chain should be re-downloaded from scratch. To move funds, generate a legacy
+  address in 2606 with `getnewaddress "" legacy` (`G...`, not `gap1...`) and send
+  from the old wallet to it.
 - [v0.9.2rev wallet binaries](https://github.com/gapcoin-project/gapcoin/releases/tag/v0.9.2-rev2) (Linux and Windows)
 - [v0.16.3 wallet binaries](https://github.com/gapcoin-project/gapcoin-core/releases) (Windows and OSX)
 
 <h3 class="ui teal header">GapMiner</h3>
 
+- **gapminer_v2** — the current development miner (CRT cover, GPU Fermat and
+  bitmap sieve, fused CUDA pipeline, `gap_hunt` record-hunting mode, and an
+  independent phase-0 census scanner). Source, build instructions and the full
+  CLI reference: [benxy031/Gap_miner_v2](https://github.com/benxy031/Gap_miner_v2).
 - [rev5 CPU/CRT binaries](https://github.com/gapcoin-project/GapMiner/releases/tag/crt-rev5.1) (Windows and Linux)
 - [rev4 GPU binaries](https://github.com/gapcoin-project/GapMiner/releases/tag/gapminer-rev4) (Windows and Linux)
 
